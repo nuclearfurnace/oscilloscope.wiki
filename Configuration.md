@@ -10,7 +10,7 @@ In general, the format to follow is:
 
 ## Oscilloscope Configuration
 
-### `oscilloscope.discovery.providers`
+#### `oscilloscope.discovery.providers`
 **Type:** string list, comma-separated
 
 **Default:** _empty_
