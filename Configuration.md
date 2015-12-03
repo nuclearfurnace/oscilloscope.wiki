@@ -18,3 +18,6 @@ Available providers:
 - static
 - consul
 - elb
+
+Example usage:
+    oscilloscope.discovery.providers = consul,elb
