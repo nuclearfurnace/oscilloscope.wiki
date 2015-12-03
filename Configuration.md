@@ -26,7 +26,9 @@ Example usage:
 
     oscilloscope.discovery.providers = consul,elb
 
-### `oscilloscope.discovery.providers.static` (comma-separated)
+### `oscilloscope.discovery.providers.static`
+**Type:** string list, comma-separated
+**Default:** _empty_
 
 Configures a list of static clusters to be exposed.  These individual clusters are specified further by creating a list of hostname/port values using a configuration value in the format of `oscilloscope.discovery.providers.static.<cluster name>`.  That configuration value takes a comma-separated list of entries in the form of `<hostname/IP>:<port>`.  Port cannot be omitted.
 
@@ -35,3 +37,13 @@ Example usage:
     oscilloscope.discovery.providers.static = svc-prod,svc-staging
     oscilloscope.discovery.providers.static.svc-prod = 127.0.0.1:8080,127.0.0.1:8081
     oscilloscope.discovery.providers.static.svc-staging = 127.0.0.1:8082,127.0.0.1:8083
+
+### `oscilloscope.discovery.providers.static.uri_template`
+**Type:** string
+**Default:** `http://{HOSTNAME}:{PORT}/hystrix.stream`
+
+Configures the URL format to use when trying to reach out to each individual Hystrix endpoint in a cluster. `{HOSTNAME}` and `{PORT}` are the only two replacement tokens available.
+
+Example usage:
+
+    oscilloscope.discovery.providers.static.uri_template = http://{HOSTNAME}:{PORT}/hystrix.stream
