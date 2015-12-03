@@ -48,4 +48,41 @@ Configures the URL format to use when trying to reach out to each individual Hys
 
 Example usage:
 
-    oscilloscope.discovery.providers.static.uri_template = http://{HOSTNAME}:{PORT}/hystrix.stream
+    oscilloscope.discovery.providers.static.uri_template = https://{HOSTNAME}/svc/hystrix.stream
+
+#### `oscilloscope.discovery.providers.consul.uri_template`
+
+**Type:** string
+
+**Default:** `http://{HOSTNAME}:{PORT}/hystrix.stream`
+
+Configures the URL format to use when trying to reach out to each individual Hystrix endpoint in a cluster. `{HOSTNAME}` and `{PORT}` are the only two replacement tokens available.
+
+Example usage:
+
+    oscilloscope.discovery.providers.consul.uri_template = https://{HOSTNAME}/svc/hystrix.stream
+
+#### `oscilloscope.discovery.providers.elb.uri_template`
+
+**Type:** string
+
+**Default:** `http://{HOSTNAME}:{PORT}/hystrix.stream`
+
+Configures the URL format to use when trying to reach out to each individual Hystrix endpoint in a cluster. `{HOSTNAME}` and `{PORT}` are the only two replacement tokens available.
+
+Example usage:
+
+    oscilloscope.discovery.providers.elb.uri_template = https://{HOSTNAME}/svc/hystrix.stream
+
+#### `oscilloscope.discovery.providers.elb.use_private_address`
+
+**Type:** boolean
+
+**Default:** _true_
+
+Configures whether or not Oscilloscope talks to the individual Hystrix endpoints in an ELB over their public or private address.  This might be pertinent to you if, for some reason, you're running Oscilloscope in EC2-Classic and your ELBs/instances in VPC, or vise versa.
+
+Example usage:
+
+    oscilloscope.discovery.providers.elb.use_private_address = false
+
