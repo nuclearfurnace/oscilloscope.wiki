@@ -11,6 +11,7 @@ In general, the format to follow is:
 ### Oscilloscope Configuration
 
 #### `oscilloscope.discovery.providers`
+
 **Type:** string list, comma-separated
 
 **Default:** _empty_
@@ -27,6 +28,7 @@ Example usage:
     oscilloscope.discovery.providers = consul,elb
 
 #### `oscilloscope.discovery.providers.static`
+
 **Type:** string list, comma-separated
 
 **Default:** _empty_
@@ -40,6 +42,7 @@ Example usage:
     oscilloscope.discovery.providers.static.svc-staging = 127.0.0.1:8082,127.0.0.1:8083
 
 #### `oscilloscope.discovery.providers.static.uri_template`
+
 **Type:** string
 
 **Default:** `http://{HOSTNAME}:{PORT}/hystrix.stream`
@@ -86,3 +89,14 @@ Example usage:
 
     oscilloscope.discovery.providers.elb.use_private_address = false
 
+#### `oscilloscope.discovery.providers.elb.tag_name`
+
+**Type:** string
+
+**Default:** `features`
+
+Configures the name of the tag to look for on ELBs. For non-static providers, we use some piece of metadata, like tags, to figure out if a resource is Hystrix "enabled".  For ELBs, we look for a specific tag with the presence of the string `hystrix` in its value.
+
+Example usage:
+
+    oscilloscope.discovery.providers.elb.tag_name = svc_features
