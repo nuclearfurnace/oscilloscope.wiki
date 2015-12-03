@@ -45,3 +45,21 @@ Example configuration:
 
     oscilloscope.discovery.providers = consul
     oscilloscope.discovery.providers.consul.uri_template = https://{HOSTNAME}:{PORT}/hystrix.stream
+
+### ELB
+
+This mode queries ELBs in EC2 directly to find Hystrix-enabled services.
+
+You'll need to add the `elb` provider to your list of providers so it gets loaded: [oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders).
+
+If your service cluster is serving over HTTP, with the Hystrix endpoint at `/hystrix.stream`, then you're good.  If it serves HTTPS, or has the Hystrix endpoint at a different path, you'll need to tweak the URI template used: [oscilloscope.discovery.providers.elb.uri_template](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviderselburi_template).
+
+For tricky setups involving talking between EC2-Classic and VPCs, there is an option to configure whether Oscilloscope uses the public address or private address of an instance when connecting to the Hystrix endpoint: [oscilloscope.discovery.providers.elb.use_private_address](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviderselbuse_private_address).  By default, Oscilloscope uses the private address. 
+
+The only remaining step is that, for each ELB which should be Hystrix-enabled, you will need to add a tag to the ELB with the name `features` and a value of `hystrix.  This is how Oscilloscope differentiates Hystrix-enabled ELBs from non-Hystrix-enabled ELBs.  You have some wiggle room, though, in that the tag name Oscilloscope looks for can be changed if you want: [oscilloscope.discovery.providers.elb.tag_name](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviderselbtag_name).  The value of the tag must contain `hystrix`, however, although it can be on its own or a substring of the value.
+
+Example configuration:
+
+    oscilloscope.discovery.providers = elb
+    oscilloscope.discovery.providers.elb.tag_name = svc_features
+    oscilloscope.discovery.providers.elb.uri_template = https://{HOSTNAME}:{PORT}/hystrix.stream
