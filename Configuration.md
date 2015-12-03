@@ -10,7 +10,7 @@ In general, the format to follow is:
 
 ## Oscilloscope Configuration
 
-### `oscilloscope.discovery.providers` (comma-separated values)
+### `oscilloscope.discovery.providers` (comma-separated)
 
 Controls which discovery providers are loaded.  A discovery provider is a particular method of finding available clusters: ELBs, Consul, statically configured, etc.
 
