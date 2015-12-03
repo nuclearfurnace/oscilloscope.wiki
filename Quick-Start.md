@@ -8,7 +8,7 @@ Oscilloscope uses two separate forms for configuration: the default Dropwizard c
 
 Go ahead and create a file called `config.properties` somewhere.  We'll be referencing its path directly when running Oscilloscope, so location is not important right now.
 
-## Choose Your Own Adventure: discovery providers
+## Choose your own adventure: discovery providers
 
 Discovery providers are Oscilloscope's way of finding Hystrix-enabled clusters.  These can be statically configured lists, or more dynamic, using services like Consul or directly querying ELBs in EC2.  Below is a list of the supported discovery providers and all the necessary configuration -- for Oscilloscope and any prerequisites -- for each of them.  You can use multiple providers at the same time.
 
@@ -63,3 +63,31 @@ Example configuration:
     oscilloscope.discovery.providers = elb
     oscilloscope.discovery.providers.elb.tag_name = svc_features
     oscilloscope.discovery.providers.elb.uri_template = https://{HOSTNAME}:{PORT}/hystrix.stream
+
+## Building Oscilloscope
+
+There's some simple prerequisites to build/run Oscilloscope:
+- Node.js
+- webpack
+- Maven
+- Java 1.8
+
+From the root of the checkout, run the following:
+
+    npm install -g webpack
+    npm install
+    webpack
+    mvn clean
+    mvn package
+
+If all goes well, you should now have a fat JAR built and available under `target/oscilloscope-*-SNAPSHOT.jar`.
+
+## Running Oscilloscope
+
+To run Oscilloscope, we simply need to specify the JAR to use and also set the path to our `config.properties`.  From the root of the checkout, run the following:
+
+    java -jar target/oscilloscope-{VERSION}-SNAPSHOT.jar -Darchaius.configurationSource.additionalUrls=file://{PATH TO CONFIG} server oscilloscope.yaml
+
+Replace `{VERSION}` with the version of Oscilloscope, and `{PATH TO CONFIG}` with the full path to your `config.properties` file.  It's important to note that Archaius expects to see the `file://` portion of the path, otherwise it won't load your configuration.
+
+If all went well, Oscilloscope should now be running.  If you didn't change `oscilloscope.yaml`, you can now navigate to http://localhost:8080.
