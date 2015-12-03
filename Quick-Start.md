@@ -74,7 +74,7 @@ There's some simple prerequisites to build/run Oscilloscope:
 From the root of the checkout, run the following:
 
     npm install
-    npm webpack
+    npm run webpack
     mvn clean
     mvn package
 
