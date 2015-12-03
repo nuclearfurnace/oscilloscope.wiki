@@ -20,4 +20,5 @@ Available providers:
 - elb
 
 Example usage:
+
     oscilloscope.discovery.providers = consul,elb
