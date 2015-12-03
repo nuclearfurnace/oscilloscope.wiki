@@ -16,10 +16,32 @@ Discovery providers are Oscilloscope's way of finding Hystrix-enabled clusters. 
 
 This mode takes a statically defined list of cluster names, and a statically defined list of hosts for each of those cluster names.
 
-You'll need to add the `static` provider to your list of providers ([oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders)) to load the provider.
+You'll need to add the `static` provider to your list of providers so it gets loaded: [oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders).
 
 Next, you'll have to set the list of clusters you want to expose and the list of hosts in each of those clusters: [oscilloscope.discovery.providers.static](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryprovidersstatic).
 
-If your service cluster is serving over HTTP, with the Hystrix endpoint at `/hystrix.stream`, then you're done.  If it serves HTTPS, or has the Hystrix endpoint at a different path, you'll need to tweak the URI template used: [oscilloscope.discovery.providers.static.uri_template](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryprovidersstaticuri_template).
+If your service cluster is serving over HTTP, with the Hystrix endpoint at `/hystrix.stream`, then you're good.  If it serves HTTPS, or has the Hystrix endpoint at a different path, you'll need to tweak the URI template used: [oscilloscope.discovery.providers.static.uri_template](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryprovidersstaticuri_template).
 
 Since this provider is defined statically, there's nothing else you need here.
+
+Example configuration:
+
+    oscilloscope.discovery.providers = static
+    oscilloscope.discovery.providers.static = svc-prod
+    oscilloscope.discovery.providers.static.uri_template = https://{HOSTNAME}:{PORT}/hystrix.stream
+    oscilloscope.discovery.providers.static.svc-prod = 10.0.0.1:8080,10.0.0.2:8080,10.0.0.3:8080
+
+### Consul
+
+This mode uses [Consul](https://www.consul.io) to find services which are Hystrix-enabled.
+
+You'll need to add the `consul` provider to your list of providers so it gets loaded: [oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders).
+
+If your service cluster is serving over HTTP, with the Hystrix endpoint at `/hystrix.stream`, then you're good.  If it serves HTTPS, or has the Hystrix endpoint at a different path, you'll need to tweak the URI template used: [oscilloscope.discovery.providers.consul.uri_template](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryprovidersconsuluri_template).
+
+The only remaining step is that, for each service in Consul which should be Hystrix-enabled, you will need to add a tag to that service called `hystrix`.  This is Oscilloscope differentiates Hystrix-enabled services from unrelated services.
+
+Example configuration:
+
+    oscilloscope.discovery.providers = consul
+    oscilloscope.discovery.providers.consul.uri_template = https://{HOSTNAME}:{PORT}/hystrix.stream
