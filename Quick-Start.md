@@ -90,4 +90,4 @@ To run Oscilloscope, we simply need to specify the JAR to use and also set the p
 
 Replace `{VERSION}` with the version of Oscilloscope, and `{PATH TO CONFIG}` with the full path to your `config.properties` file.  It's important to note that Archaius expects to see the `file://` portion of the path, otherwise it won't load your configuration.
 
-If all went well, Oscilloscope should now be running.  If you didn't change `oscilloscope.yaml`, you can now navigate to http://localhost:8080.
+If all went well, Oscilloscope should now be running.  If you didn't change `oscilloscope.yaml`, you can now navigate to [http://localhost:8080](http://localhost:8080).
