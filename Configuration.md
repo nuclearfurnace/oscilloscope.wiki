@@ -12,7 +12,8 @@ In general, the format to follow is:
 
 ### `oscilloscope.discovery.providers`
 **Type:** string list, comma-separated
-**Default:** `` (empty)
+
+**Default:** _empty_
 
 Controls which discovery providers are loaded.  A discovery provider is a particular method of finding available clusters: ELBs, Consul, statically configured, etc.
 
