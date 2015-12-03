@@ -68,15 +68,13 @@ Example configuration:
 
 There's some simple prerequisites to build/run Oscilloscope:
 - Node.js
-- webpack
 - Maven
 - Java 1.8
 
 From the root of the checkout, run the following:
 
-    npm install -g webpack
     npm install
-    webpack
+    npm webpack
     mvn clean
     mvn package
 
