@@ -48,7 +48,7 @@ Example configuration:
 
 ### ELB
 
-This mode queries ELBs in EC2 directly to find Hystrix-enabled services.
+This mode queries ELBs in EC2 directly to find Hystrix-enabled services.  As we use the AWS Java SDK, it expects to find the access/secret key in environment variables or to be able to get them from whatever IAM profile is applied to the instance.  There is currently no support for passing keys in to Oscilloscope manually.
 
 You'll need to add the `elb` provider to your list of providers so it gets loaded: [oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders).
 
