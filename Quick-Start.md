@@ -33,13 +33,13 @@ Example configuration:
 
 ### Consul
 
-This mode uses [Consul](https://www.consul.io) to find services which are Hystrix-enabled.
+This mode uses [Consul](https://www.consul.io) to find services which are Hystrix-enabled.  It expects that a Consul agent will be running locally on port 8500.  It does not currently have support for targeting a specific datacenter.
 
 You'll need to add the `consul` provider to your list of providers so it gets loaded: [oscilloscope.discovery.providers](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryproviders).
 
 If your service cluster is serving over HTTP, with the Hystrix endpoint at `/hystrix.stream`, then you're good.  If it serves HTTPS, or has the Hystrix endpoint at a different path, you'll need to tweak the URI template used: [oscilloscope.discovery.providers.consul.uri_template](https://github.com/nuclearfurnace/oscilloscope/wiki/Configuration#oscilloscopediscoveryprovidersconsuluri_template).
 
-The only remaining step is that, for each service in Consul which should be Hystrix-enabled, you will need to add a tag to that service called `hystrix`.  This is Oscilloscope differentiates Hystrix-enabled services from unrelated services.
+The only remaining step is that, for each service in Consul which should be Hystrix-enabled, you will need to add a tag to that service called `hystrix`.  This is how Oscilloscope differentiates Hystrix-enabled services from non-Hystrix-enabled services.
 
 Example configuration:
 
